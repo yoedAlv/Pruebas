@@ -1,0 +1,13 @@
+[build]
+  # SvelteKit adapter-static builds to the "build" directory by default
+  publish = "build"
+  
+  # Command to build the static site. Vite/SvelteKit handles this via standard build command
+  command = "bun run build"
+
+[[redirects]]
+  # This ensures that SPA routing works correctly if any client-side routing is used
+  # adapter-static with fallback creates a 404.html to handle client routing
+  from = "/*"
+  to = "/404.html"
+  status = 200
